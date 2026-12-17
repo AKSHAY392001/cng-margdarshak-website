@@ -3,602 +3,254 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CNG Margdarshak — Know Before You Go</title>
-  <meta name="description" content="Find live CNG pump availability near you. Real-time status, live map, and smart location — now in Maharashtra, expanding across India." />
-  <meta property="og:title" content="CNG Margdarshak" />
-  <meta property="og:description" content="Real-time CNG pump availability at your fingertips." />
+  <title>CNG Margdarshak: live CNG pump status in Maharashtra</title>
+  <meta name="description" content="Check which CNG pumps near you are in stock, out of stock or on a power cut before you leave home. 800+ pumps across Maharashtra. Free on Android and iPhone." />
+  <meta name="theme-color" content="#0B5CAD" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CNG Margdarshak: know before you go" />
+  <meta property="og:description" content="Live CNG pump status across Maharashtra. Free on Android and iPhone." />
   <meta property="og:image" content="logo.jpeg" />
   <link rel="icon" type="image/jpeg" href="logo.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
 
-  <!-- SCROLL PROGRESS -->
-  <div class="scroll-progress" id="scrollProgress"></div>
+  <!-- Shared icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M3 2.6v18.8c0 .5.5.8.9.5l10-9.9-10-9.9c-.4-.3-.9 0-.9.5Zm12 8.3 2.6-2.6L6.6 2.1 15 10.9Zm0 2.2-8.4 8.8 11-6.2-2.6-2.6Zm3.8-4.1L16.1 12l2.7 3 2.6-1.6c1-.6 1-2.1 0-2.7L18.8 9Z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1B7A35"/><path d="m6.8 12.4 3.5 3.5 7-7.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#C3271D"/><path d="M6 12h12" stroke="#fff" stroke-width="4"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><path d="M12 1.8 23 21.500H1Z" fill="#F7C600" stroke="#22282E" stroke-width="1.6" stroke-linejoin="round"/><path d="m13 7.5-4.2 6.700h2.800L10.8 19l4.4-6.600h-2.900Z" fill="#22282E"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 21V5M5 11.5 12 4l7 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/></symbol>
+  </svg>
 
-  <!-- NAVBAR -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="#" class="nav-brand">
-        <img src="logo.jpeg" alt="CNG Margdarshak Logo" class="nav-logo" />
-        <span class="nav-title">CNG Margdarshak</span>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a href="#main" class="brand">
+        <span class="mark"><img src="logo.jpeg" alt="" width="1024" height="1024" /></span>
+        <span class="brand-name">CNG Margdarshak</span>
       </a>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#how">How it Works</a>
-        <a href="#testimonials">Reviews</a>
-        <a href="#coverage">Coverage</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="bars" aria-hidden="true"></span><span data-i18n="menu">Menu</span>
+      </button>
+      <div class="menu" id="menu">
+        <nav aria-label="Main">
+          <a href="#status" data-i18n="nav1">Pump status</a>
+          <a href="#features" data-i18n="nav2">Features</a>
+          <a href="#how" data-i18n="nav3">How it works</a>
+          <a href="#questions" data-i18n="nav4">Questions</a>
+        </nav>
+        <div class="langs" role="group" aria-label="Language">
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+          <button type="button" data-lang="mr" lang="mr" aria-pressed="false">मराठी</button>
+        </div>
+        <a class="btn btn-blue js-store" href="#download" data-i18n="get">Get the app</a>
       </div>
-      <a href="#" id="nav-download-btn" target="_blank" rel="noopener" class="btn-primary nav-cta">
-        Download App
-      </a>
     </div>
-  </nav>
+  </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-mesh"></div>
-    <div class="hero-glow-1"></div>
-    <div class="hero-glow-2"></div>
-    <div class="container hero-inner">
+  <main id="main">
 
-      <!-- LEFT TEXT -->
-      <div class="hero-text">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          Live in Maharashtra &nbsp;·&nbsp; Expanding Pan-India
-        </div>
-        <h1 class="hero-headline">
-          CNG पंप खुला है<br />या बंद — जानो<br />
-          <span class="highlight">घर से निकलने से पहले।</span>
-        </h1>
-        <p class="hero-sub">
-          Know Before You Go. Real-time CNG pump status near you — find open pumps, skip the closed ones, and stop wasting fuel driving to closed stations.
-        </p>
-        <div class="hero-actions">
-          <a href="https://play.google.com/store/apps/details?id=com.cngtracker&pcampaignid=web_share" target="_blank" rel="noopener" class="btn-primary btn-large">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.33.19.7.24 1.06.15l12.18-7.03-2.59-2.6-10.65 9.48zM.5 1.4C.19 1.73 0 2.22 0 2.84v18.32c0 .62.19 1.11.51 1.44l.08.07 10.26-10.26v-.24L.58 1.33.5 1.4zM19.87 10.06l-2.91-1.68-2.89 2.89 2.9 2.89 2.91-1.68c.83-.48.83-1.96-.01-2.42zM4.24.09L16.42 7.1l-2.59 2.59L3.18.2C3.52.11 3.9.16 4.24.09z"/></svg>
-            Get it on Google Play
-          </a>
-          <a href="https://apps.apple.com/in/app/cng-%E0%A4%AE-%E0%A4%B0-%E0%A4%97%E0%A4%A6%E0%A4%B0-%E0%A4%B6%E0%A4%95/id6818232421" target="_blank" rel="noopener" class="btn-outline btn-large">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-            Download on App Store
-          </a>
-        </div>
-        <div class="hero-trust">
-          <div class="trust-avatars">
-            <div class="avatar">🚗</div>
-            <div class="avatar">🚕</div>
-            <div class="avatar">🚙</div>
-            <div class="avatar">🚌</div>
-          </div>
-          <span class="trust-text">Trusted by <strong>2 Lakh+</strong> CNG drivers across Maharashtra</span>
-        </div>
-        <div class="hero-stats">
-          <div class="stat">
-            <span class="stat-num" data-count="200000" data-suffix="+">2 Lakh+</span>
-            <span class="stat-label">Downloads</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <span class="stat-num" data-count="800" data-suffix="+">800+</span>
-            <span class="stat-label">CNG Pumps</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <span class="stat-num">Free</span>
-            <span class="stat-label">Always Free</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT PHONE MOCKUP -->
-      <div class="hero-visual">
-        <div class="phone-orbit">
-          <div class="orbit-dot"></div>
-        </div>
-        <div class="phone-wrap">
-          <div class="phone-frame">
-            <div class="phone-notch">
-              <div class="notch-mic"></div>
-              <div class="notch-cam"></div>
-            </div>
-            <div class="phone-screen">
-              <div class="mock-header">
-                <div class="mock-header-left">
-                  <div class="mock-title">🌿 CNG मार्गदर्शक</div>
-                  <div class="mock-sub">Nearby Pumps · Maharashtra</div>
-                </div>
-                <div class="mock-status-dot"></div>
-              </div>
-              <div class="mock-map">
-                <div class="map-grid"></div>
-                <div class="map-road-h"></div>
-                <div class="map-road-v"></div>
-                <div class="map-pin">
-                  <div class="pin-pulse"></div>
-                  <div class="pin-head green"></div>
-                  <div class="map-pin-needle"></div>
-                </div>
-                <div class="map-pin-2">
-                  <div class="pin-head red"></div>
-                  <div class="map-pin-needle" style="border-top-color:#EF4444"></div>
-                </div>
-                <div class="map-pin-3">
-                  <div class="pin-head amber"></div>
-                  <div class="map-pin-needle" style="border-top-color:#F59E0B"></div>
-                </div>
-              </div>
-              <div class="mock-cards">
-                <div class="mock-card">
-                  <div class="mock-card-left">
-                    <div class="mock-pump-name">City CNG Pump</div>
-                    <div class="mock-pump-dist">1.2 km away</div>
-                  </div>
-                  <div class="mock-status available">IN STOCK</div>
-                </div>
-                <div class="mock-card">
-                  <div class="mock-card-left">
-                    <div class="mock-pump-name">Highway Fuel Station</div>
-                    <div class="mock-pump-dist">2.8 km away</div>
-                  </div>
-                  <div class="mock-status not-available">OUT OF STOCK</div>
-                </div>
-                <div class="mock-card">
-                  <div class="mock-card-left">
-                    <div class="mock-pump-name">Central CNG Point</div>
-                    <div class="mock-pump-dist">3.5 km away</div>
-                  </div>
-                  <div class="mock-status power-cut">POWER CUT</div>
-                </div>
-              </div>
+    <!-- Hero: an overhead highway gantry -->
+    <section class="hero" id="hero">
+      <svg class="hills" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path fill="#BCD6E6" d="M0 210 130 130h90l60 50 120-95h130l70 70 110-50 140 95 150-120h110l90 85 130-60 120 80 150-55v290H0Z"/>
+        <path fill="#9CC3A6" d="M0 270 170 215l150 40 190-75 210 85 220-60 190 55 210-70 260 70v130H0Z"/>
+      </svg>
+      <div class="wrap gantry">
+        <div class="beam" aria-hidden="true"></div>
+        <div class="boards">
+          <div class="board board-blue">
+            <h1 data-i18n="h1"><span lang="hi">CNG पंप खुला है या बंद, जानो घर से निकलने से पहले।</span></h1>
+            <p class="lead" data-i18n="lead">Know before you go. See live CNG pump status near you, and drive straight to one that has gas.</p>
+            <div class="stores">
+              <a class="btn btn-white" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.cngtracker&amp;pcampaignid=web_share"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="play">Get it on Google Play</span></a>
+              <a class="btn btn-line" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/cng-%E0%A4%AE-%E0%A4%B0-%E0%A4%97%E0%A4%A6%E0%A4%B0-%E0%A4%B6%E0%A4%95/id6818232421"><svg aria-hidden="true"><use href="#i-apple"/></svg><span data-i18n="ios">Download on the App Store</span></a>
             </div>
           </div>
-          <div class="phone-glow-wrap"></div>
-          <div class="phone-glow-wrap-2"></div>
-        </div>
-      </div>
 
-    </div>
-  </section>
-
-  <!-- PROBLEM STATEMENT -->
-  <section class="problem-section">
-    <div class="container">
-      <div class="problem-inner fade-up">
-        <div class="problem-emoji">😤</div>
-        <div class="problem-text">
-          <h2>आप CNG पंप पर जाते हो — पंप बंद मिलता है।<br /><span class="problem-highlight">15 मिनट और पैसे दोनों बर्बाद।</span></h2>
-          <p>Every CNG driver in Maharashtra has faced this. You leave home, reach the pump, and find it's closed — or out of stock — or on a power cut. CNG Margdarshak ends this problem.</p>
-        </div>
-        <div class="problem-arrow">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9DEE73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </div>
-        <div class="problem-solution">
-          <div class="solution-badge">✅ The Solution</div>
-          <p><strong>Check the app before you leave.</strong> See which pumps are IN STOCK right now. Drive only to open pumps. Save time. Save fuel.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STATS BAR -->
-  <div class="stats-bar">
-    <div class="stats-bar-inner">
-      <div class="stat-bar-item">
-        <span class="stat-bar-num" data-count="200000" data-suffix="+">2 Lakh+</span>
-        <span class="stat-bar-label">App Downloads</span>
-      </div>
-      <div class="stat-bar-item">
-        <span class="stat-bar-num" data-count="800" data-suffix="+">800+</span>
-        <span class="stat-bar-label">CNG Pumps Tracked</span>
-      </div>
-      <div class="stat-bar-item">
-        <span class="stat-bar-num">24/7</span>
-        <span class="stat-bar-label">Real-Time Updates</span>
-      </div>
-      <div class="stat-bar-item">
-        <span class="stat-bar-num">Free</span>
-        <span class="stat-bar-label">Always Free to Use</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- FEATURES -->
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-label">Why CNG Margdarshak</div>
-      <h2 class="section-title">Everything you need.<br />Nothing you don't.</h2>
-      <div class="features-grid">
-
-        <div class="feature-card fade-up">
-          <div class="feature-icon">
-            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <div class="feature-card-text">
-            <h3>Live IN STOCK / OUT OF STOCK</h3>
-            <p>Know instantly if a pump is <strong style="color:#9DEE73">IN STOCK</strong>, <strong style="color:#FCA5A5">OUT OF STOCK</strong>, or on <strong style="color:#FCD34D">POWER CUT</strong> — before you start your engine.</p>
-          </div>
-        </div>
-
-        <div class="feature-card fade-up">
-          <div class="feature-icon">
-            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6l9-3 9 3M3 18l9 3 9-3"/></svg>
-          </div>
-          <div class="feature-card-text">
-            <h3>Route-Based Pump Finder</h3>
-            <p>Planning a trip? Enter your destination and see all CNG pumps along your route — so you never run out on the way.</p>
-          </div>
-        </div>
-
-        <div class="feature-card fade-up">
-          <div class="feature-icon">
-            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <div class="feature-card-text">
-            <h3>Find Nearest Pump Now</h3>
-            <p>See all CNG stations near your current location on a live map, sorted by distance. One tap — nearest open pump.</p>
-          </div>
-        </div>
-
-        <div class="feature-card fade-up">
-          <div class="feature-icon">
-            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <div class="feature-card-text">
-            <h3>Always Up to Date</h3>
-            <p>Live data from WhatsApp groups of 600+ stations — updated continuously. What you see is what's actually open right now.</p>
-          </div>
-        </div>
-
-        <div class="feature-card fade-up">
-          <div class="feature-icon feature-icon--report">
-            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-          </div>
-          <div class="feature-card-text">
-            <h3>Report Wrong Status</h3>
-            <p>See a pump showing wrong status? Tap <strong style="color:#9DEE73">Report</strong> — your correction reaches the community instantly. Together we keep the data accurate.</p>
-          </div>
-        </div>
-
-        <div class="feature-card feature-card--premium fade-up">
-          <div class="feature-icon feature-icon--premium">
-            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 16L2 6l5.5 4L12 2l4.5 8L22 6l-3 10H5z"/><line x1="5" y1="20" x2="19" y2="20"/></svg>
-          </div>
-          <div class="feature-card-text">
-            <h3>Go Ad-Free with Premium ✨</h3>
-            <p>Tired of ads? Upgrade to <strong style="color:#FCD34D">Premium</strong> with a one-time payment. Enjoy a 100% ad-free experience — no banners, no interruptions, ever.</p>
-          </div>
-        </div>
-
-        <div class="feature-card fade-up">
-          <div class="feature-icon">
-            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          </div>
-          <div class="feature-card-text">
-            <h3>Works on Android & iOS</h3>
-            <p>Lightweight, fast, and smooth on all Android and iPhone devices. No storage issues, no slowdowns. Available on both Google Play and App Store.</p>
-          </div>
-        </div>
-
-        <div class="feature-card fade-up">
-          <div class="feature-icon">
-            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-          </div>
-          <div class="feature-card-text">
-            <h3>Expanding Across India</h3>
-            <p>Starting from Maharashtra and growing state by state. We're on a mission to cover every CNG driver in India.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="section how-section" id="how">
-    <div class="container">
-      <div class="section-label">Simple as 1-2-3</div>
-      <h2 class="section-title">How it works</h2>
-      <div class="steps-container">
-        <div class="steps-connector"></div>
-
-        <div class="step fade-up">
-          <div class="step-num-wrap">01</div>
-          <div class="step-icon">
-            <svg width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          </div>
-          <h3>Open the App</h3>
-          <p>Launch CNG Margdarshak. It detects your location automatically — no setup needed to find pumps.</p>
-        </div>
-
-        <div class="step-arrow">
-          <svg width="40" height="16" viewBox="0 0 40 16" fill="none"><path d="M0 8h36M30 2l8 6-8 6" stroke="#9DEE73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-
-        <div class="step fade-up">
-          <div class="step-num-wrap">02</div>
-          <div class="step-icon">
-            <svg width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <h3>See Live Pump Status</h3>
-          <p>View nearby CNG stations with real-time <strong style="color:#9DEE73">IN STOCK</strong> / <strong style="color:#FCA5A5">OUT OF STOCK</strong> status on a live map.</p>
-        </div>
-
-        <div class="step-arrow">
-          <svg width="40" height="16" viewBox="0 0 40 16" fill="none"><path d="M0 8h36M30 2l8 6-8 6" stroke="#9DEE73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-
-        <div class="step fade-up">
-          <div class="step-num-wrap">03</div>
-          <div class="step-icon">
-            <svg width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </div>
-          <h3>Drive Smarter</h3>
-          <p>Go only to open pumps. Save time, save fuel, and avoid frustrating queues. <strong style="color:#9DEE73">SAVE TREES • SAVE FUTURE.</strong></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="section testimonials-section" id="testimonials">
-    <div class="container">
-      <div class="section-label">What Drivers Say</div>
-      <h2 class="section-title">2 Lakh+ drivers.<br />One less headache.</h2>
-      <div class="testimonials-grid">
-
-        <div class="testimonial-card fade-up">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-text">"पहले रोज पंप बंद मिलता था। अब घर से निकलने से पहले app check करता हूँ — सीधे open pump पर जाता हूँ। बहुत time बचता है।"</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">🚕</div>
-            <div>
-              <div class="testimonial-name">Ramesh P.</div>
-              <div class="testimonial-role">Cab Driver · Pune</div>
+          <div class="board board-green" id="pumps">
+            <div class="board-head">
+              <h2 data-i18n="near">CNG pumps ahead</h2>
+              <button type="button" class="switch" id="openOnly" aria-pressed="false"><span class="knob" aria-hidden="true"></span><span data-i18n="filter">Highlight open pumps</span></button>
             </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card fade-up">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-text">"Very useful app for CNG users. Shows IN STOCK or OUT OF STOCK before I leave. Saved me from going to 3 different pumps like before. Highly recommend."</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">🚗</div>
-            <div>
-              <div class="testimonial-name">Suresh M.</div>
-              <div class="testimonial-role">CNG Car Owner · Nashik</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card fade-up">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-text">"आमच्या भागात CNG पंप बंद असेल तर लगेच कळतं. वेळ आणि पेट्रोल दोन्ही वाचतं. सगळ्या CNG वाहन चालकांनी हे app वापरावं."</p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">🚌</div>
-            <div>
-              <div class="testimonial-name">Vijay K.</div>
-              <div class="testimonial-role">Auto Driver · Aurangabad</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- COVERAGE -->
-  <section class="section coverage-section" id="coverage">
-    <div class="container">
-      <div class="coverage-card fade-up">
-        <div class="coverage-left">
-          <div class="section-label" style="text-align:left;margin-bottom:14px">Our Coverage</div>
-          <h2 class="coverage-title">Starting from<br /><span class="highlight">Maharashtra.</span><br />Built for India.</h2>
-          <p class="coverage-desc">
-            CNG Margdarshak is live across Maharashtra with <span>800+</span> pumps and actively growing. Our goal — give every CNG vehicle owner in India real-time pump availability, state by state.
-          </p>
-          <div class="coverage-pills">
-            <span class="pill active">Maharashtra <span class="pill-check">✓ Live</span></span>
-            <span class="pill soon">More States <span class="pill-check">Coming Soon</span></span>
-          </div>
-        </div>
-        <div class="coverage-right">
-          <div class="india-visual">
-            <div class="india-rings">
-              <div class="india-ring"></div>
-              <div class="india-ring"></div>
-              <div class="india-ring"></div>
-              <div class="india-ring"></div>
-              <div class="india-center"></div>
-            </div>
-            <div class="india-label">Pan-India Expansion</div>
-            <div class="india-sub">Pump by pump. City by city.</div>
+            <ul class="rows">
+              <li data-s="in"><svg class="dir" aria-hidden="true"><use href="#i-arrow"/></svg><span class="pump">City CNG Pump</span><span class="km">1.2 km</span><span class="chip"><svg aria-hidden="true"><use href="#i-in"/></svg>In stock</span></li>
+              <li data-s="out"><svg class="dir r" aria-hidden="true"><use href="#i-arrow"/></svg><span class="pump">Highway Fuel Station</span><span class="km">2.8 km</span><span class="chip"><svg aria-hidden="true"><use href="#i-out"/></svg>Out of stock</span></li>
+              <li data-s="cut"><svg class="dir l" aria-hidden="true"><use href="#i-arrow"/></svg><span class="pump">Central CNG Point</span><span class="km">3.5 km</span><span class="chip"><svg aria-hidden="true"><use href="#i-cut"/></svg>Power cut</span></li>
+            </ul>
+            <p class="note" data-i18n="example">Example board. The app shows live status for pumps near you.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- DOWNLOAD CTA -->
-  <section class="section cta-section" id="download">
-    <div class="container">
-      <div class="cta-card fade-up">
-        <div class="cta-mesh"></div>
-        <div class="cta-trust-row">
-          <span class="cta-trust-badge">⭐ Trusted by <strong>2 Lakh+</strong> drivers</span>
-          <span class="cta-trust-badge">🆓 Always Free</span>
-          <span class="cta-trust-badge">🌿 SAVE TREES • SAVE FUTURE</span>
-        </div>
-        <h2 class="cta-title">बंद पंप पर जाना<br /><span class="highlight">बंद करो।</span></h2>
-        <p class="cta-sub">Download free. Open the app. Find the nearest IN STOCK pump. Drive smart.</p>
-        <div class="cta-actions">
-          <a href="https://play.google.com/store/apps/details?id=com.cngtracker&pcampaignid=web_share" target="_blank" rel="noopener" class="btn-primary btn-large">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.33.19.7.24 1.06.15l12.18-7.03-2.59-2.6-10.65 9.48zM.5 1.4C.19 1.73 0 2.22 0 2.84v18.32c0 .62.19 1.11.51 1.44l.08.07 10.26-10.26v-.24L.58 1.33.5 1.4zM19.87 10.06l-2.91-1.68-2.89 2.89 2.9 2.89 2.91-1.68c.83-.48.83-1.96-.01-2.42zM4.24.09L16.42 7.1l-2.59 2.59L3.18.2C3.52.11 3.9.16 4.24.09z"/></svg>
-            Google Play — Free
-          </a>
-          <a href="https://apps.apple.com/in/app/cng-%E0%A4%AE-%E0%A4%B0-%E0%A4%97%E0%A4%A6%E0%A4%B0-%E0%A4%B6%E0%A4%95/id6818232421" target="_blank" rel="noopener" class="btn-outline btn-large">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-            App Store — Free
-          </a>
-        </div>
-        <p class="cta-note">Android & iOS · Always Free</p>
+      <div class="road" aria-hidden="true">
+        <svg class="auto" viewBox="0 0 190 130">
+          <path d="M26 100V52c0-22 14-36 38-36h54c16 0 24 8 30 24l10 28c12 4 18 12 18 26v6Z" fill="#1B7A35"/>
+          <path d="M26 56c0-25 14-42 38-42h56c17 0 25 10 31 26l3 9H26Z" fill="#F7C600"/>
+          <path d="M44 54h44v32H44ZM98 54h40l12 30H98Z" fill="#DDEBF6"/>
+          <path d="M22 88h154v14H22Z" fill="#14602A"/>
+          <path d="M168 80h9v9h-9Z" fill="#fff"/>
+          <text x="54" y="42" font-size="22" font-weight="800" fill="#22282E" font-family="inherit">CNG</text>
+          <g fill="#14181C"><circle cx="52" cy="106" r="18"/><circle cx="150" cy="106" r="18"/></g>
+          <g fill="#C9D1D8"><circle cx="52" cy="106" r="7"/><circle cx="150" cy="106" r="7"/></g>
+        </svg>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-inner">
-
-        <div>
-          <div class="footer-brand">
-            <img src="logo.jpeg" alt="CNG Margdarshak" class="footer-logo" />
-            <div>
-              <div class="footer-name">CNG Margdarshak</div>
-              <div class="footer-tagline">Know Before You Go</div>
-            </div>
-          </div>
-          <p class="footer-desc">Real-time CNG pump availability for India's drivers. Starting from Maharashtra, growing pan-India — pump by pump.</p>
-        </div>
-
-        <div>
-          <div class="footer-col-title">Navigate</div>
-          <div class="footer-links">
-            <a href="#features">Features</a>
-            <a href="#how">How it Works</a>
-            <a href="#testimonials">Reviews</a>
-            <a href="#coverage">Coverage</a>
-          </div>
-        </div>
-
-        <div>
-          <div class="footer-col-title">Contact</div>
-          <div class="footer-contact">
-            <a href="mailto:cng.margdarshak2k26@gmail.com" class="footer-contact-link">
-              <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              cng.margdarshak2k26@gmail.com
-            </a>
-            <a href="https://www.instagram.com/cng_margdarshak" target="_blank" rel="noopener" class="footer-contact-link instagram">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-              @cng_margdarshak
-            </a>
-          </div>
-        </div>
-
+    <!-- The problem, as two journeys -->
+    <section class="wrap sec journeys-sec">
+      <div class="sec-head">
+        <h2 data-i18n="jh">A closed pump costs you 15 minutes and the fuel to get there</h2>
+        <p data-i18n="jp">Every CNG driver in Maharashtra knows it. You reach the pump and it is closed, out of stock, or waiting for power. One look at the app changes the trip.</p>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container">
-        <span>© 2026 CNG Margdarshak. All rights reserved.</span>
-        <span>Made with ❤️ for India's CNG drivers · SAVE TREES • SAVE FUTURE</span>
+      <div class="journeys">
+        <div class="journey">
+          <h3 data-i18n="j1">Without checking</h3>
+          <ol>
+            <li><i class="dot"></i><span data-i18n="home">Home</span></li>
+            <li><svg aria-hidden="true"><use href="#i-out"/></svg><span>Out of stock</span></li>
+            <li><svg aria-hidden="true"><use href="#i-cut"/></svg><span>Power cut</span></li>
+            <li><svg aria-hidden="true"><use href="#i-in"/></svg><span>In stock</span></li>
+          </ol>
+        </div>
+        <div class="journey direct">
+          <h3 data-i18n="j2">After checking the app</h3>
+          <ol>
+            <li><i class="dot"></i><span data-i18n="home">Home</span></li>
+            <li><svg aria-hidden="true"><use href="#i-in"/></svg><span>In stock</span></li>
+          </ol>
+        </div>
       </div>
+    </section>
+
+    <!-- Status signs -->
+    <section class="status-sec" id="status">
+      <div class="wrap sec">
+        <div class="sec-head">
+          <h2 data-i18n="sh">Three signs tell you what to do</h2>
+        </div>
+        <div class="signs">
+          <div class="sign"><svg aria-hidden="true"><use href="#i-in"/></svg><h3>In stock</h3><p data-i18n="s1">The pump has gas right now. Start your engine.</p></div>
+          <div class="sign"><svg aria-hidden="true"><use href="#i-out"/></svg><h3>Out of stock</h3><p data-i18n="s2">No gas at the moment. Choose another pump and skip the wasted trip.</p></div>
+          <div class="sign"><svg aria-hidden="true"><use href="#i-cut"/></svg><h3>Power cut</h3><p data-i18n="s3">The pump is waiting for electricity. Check again before you leave.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="wrap sec" id="features">
+      <div class="feat-top">
+        <div class="feat-copy">
+          <h2 data-i18n="fh">Long drive? See every pump on your route</h2>
+          <p data-i18n="fp">Enter your destination and the app lists the CNG pumps along the way, so you can plan where to fill before the tank runs low.</p>
+        </div>
+        <div class="route" role="img" aria-label="Example route with four pumps: two in stock, one out of stock, one on a power cut">
+          <svg viewBox="0 0 560 300" aria-hidden="true">
+            <path d="M40 250C150 250 120 150 220 150S310 235 400 215 450 60 525 50" fill="none" stroke="#2B3138" stroke-width="30" stroke-linecap="round"/>
+            <path d="M40 250C150 250 120 150 220 150S310 235 400 215 450 60 525 50" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 12"/>
+            <circle cx="40" cy="250" r="11" fill="#fff" stroke="#0B5CAD" stroke-width="7"/>
+            <path d="M525 62c-16-20-24-30-24-42a24 24 0 0 1 48 0c0 12-8 22-24 42Z" fill="#0B5CAD"/><circle cx="525" cy="20" r="9" fill="#fff"/>
+            <g><path d="M132 150v30" stroke="#7C8790" stroke-width="5"/><use href="#i-in" x="108" y="106" width="48" height="48"/></g>
+            <g><path d="M232 84v50" stroke="#7C8790" stroke-width="5"/><use href="#i-out" x="208" y="40" width="48" height="48"/></g>
+            <g><path d="M335 152v30" stroke="#7C8790" stroke-width="5"/><use href="#i-cut" x="310" y="106" width="50" height="50"/></g>
+            <g><path d="M412 108v86" stroke="#7C8790" stroke-width="5"/><use href="#i-in" x="388" y="62" width="48" height="48"/></g>
+          </svg>
+        </div>
+      </div>
+      <dl class="feat-list">
+        <div><dt data-i18n="f1">Nearest pump first</dt><dd data-i18n="f1p">Pumps around you on a live map, sorted by distance.</dd></div>
+        <div><dt data-i18n="f2">Updated through the day</dt><dd data-i18n="f2p">Status comes from the WhatsApp groups of 600+ stations.</dd></div>
+        <div><dt data-i18n="f3">Corrected by drivers</dt><dd data-i18n="f3p">See a wrong status? Tap Report and your correction reaches everyone.</dd></div>
+        <div><dt data-i18n="f4">Ad-free if you want it</dt><dd data-i18n="f4p">The app is free with ads. A one-time Premium payment removes them.</dd></div>
+      </dl>
+    </section>
+
+    <!-- Numbers painted on the road -->
+    <section class="tarmac" id="coverage">
+      <div class="wrap">
+        <h2 data-i18n="ch">On the road across Maharashtra</h2>
+        <ul class="paint">
+          <li><b>800+</b><span data-i18n="c1">CNG pumps tracked</span></li>
+          <li><b data-i18n="lakh">2 lakh+</b><span data-i18n="c2">downloads</span></li>
+        </ul>
+        <p data-i18n="cp">More states are coming, one pump and one city at a time.</p>
+      </div>
+    </section>
+
+    <!-- Steps as kilometre stones -->
+    <section class="wrap sec how" id="how">
+      <div class="sec-head"><h2 data-i18n="hh">Full tank in three steps</h2></div>
+      <ol class="stones">
+        <li><span class="num" aria-hidden="true">1</span><div><h3 data-i18n="h1t">Open the app</h3><p data-i18n="h1p">It finds your location and the pumps around you.</p></div></li>
+        <li><span class="num" aria-hidden="true">2</span><div><h3 data-i18n="h2t">Check the sign</h3><p data-i18n="h2p">See which pumps are in stock, out of stock or on a power cut.</p></div></li>
+        <li><span class="num" aria-hidden="true">3</span><div><h3 data-i18n="h3t">Drive to an open pump</h3><p data-i18n="h3p">Go once, fill up, and get on with your day.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- Reviews: original quotes, kept in the language they were written in -->
+    <section class="reviews-sec" id="reviews">
+      <div class="wrap sec">
+        <div class="sec-head"><h2 data-i18n="rh">What drivers say</h2></div>
+        <div class="reviews">
+          <figure><blockquote lang="hi">पहले रोज पंप बंद मिलता था। अब घर से निकलने से पहले app check करता हूँ — सीधे open pump पर जाता हूँ। बहुत time बचता है।</blockquote><figcaption><b>Ramesh P.</b><span data-i18n="r1">Cab driver, Pune</span></figcaption></figure>
+          <figure><blockquote lang="en">Very useful app for CNG users. Shows IN STOCK or OUT OF STOCK before I leave. Saved me from going to 3 different pumps like before. Highly recommend.</blockquote><figcaption><b>Suresh M.</b><span data-i18n="r2">CNG car owner, Nashik</span></figcaption></figure>
+          <figure><blockquote lang="mr">आमच्या भागात CNG पंप बंद असेल तर लगेच कळतं. वेळ आणि पेट्रोल दोन्ही वाचतं. सगळ्या CNG वाहन चालकांनी हे app वापरावं.</blockquote><figcaption><b>Vijay K.</b><span data-i18n="r3">Auto driver, Aurangabad</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="wrap sec faq" id="questions">
+      <h2 data-i18n="qh">Questions drivers ask</h2>
+      <div class="qs">
+        <details open><summary data-i18n="q1">Is the app free?</summary><p data-i18n="a1">Yes. You can check pump status for free, with ads. If you prefer no ads, Premium is a one-time payment.</p></details>
+        <details><summary data-i18n="q2">Where does the status come from?</summary><p data-i18n="a2">From the WhatsApp groups of 600+ CNG stations, plus corrections reported by drivers.</p></details>
+        <details><summary data-i18n="q3">What if a pump shows the wrong status?</summary><p data-i18n="a3">Tap Report on that pump. Your correction goes to the other drivers using the app.</p></details>
+        <details><summary data-i18n="q4">Does it work in my city?</summary><p data-i18n="a4">The app covers 800+ pumps across Maharashtra. Other states are planned.</p></details>
+        <details><summary data-i18n="q5">Which phones does it work on?</summary><p data-i18n="a5">Android phones, and iPhones with iOS 15.1 or later.</p></details>
+      </div>
+    </section>
+
+    <!-- Final sign -->
+    <section class="final" id="download">
+      <div class="wrap">
+        <div class="board board-blue final-board">
+          <h2 data-i18n="dh"><span lang="hi">बंद पंप पर जाना बंद करो।</span></h2>
+          <p class="lead" data-i18n="dp">Download the app and check before your next fill.</p>
+          <div class="stores">
+            <a class="btn btn-white" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.cngtracker&amp;pcampaignid=web_share"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="play">Get it on Google Play</span></a>
+            <a class="btn btn-line" target="_blank" rel="noopener" href="https://apps.apple.com/in/app/cng-%E0%A4%AE-%E0%A4%B0-%E0%A4%97%E0%A4%A6%E0%A4%B0-%E0%A4%B6%E0%A4%95/id6818232421"><svg aria-hidden="true"><use href="#i-apple"/></svg><span data-i18n="ios">Download on the App Store</span></a>
+          </div>
+        </div>
+        <div class="posts" aria-hidden="true"><i></i><i></i></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <span class="mark"><img src="logo.jpeg" alt="" width="1024" height="1024" loading="lazy" /></span>
+        <div><b>CNG Margdarshak</b><span data-i18n="tag">Save trees, save future.</span></div>
+      </div>
+      <ul>
+        <li><a href="mailto:cng.margdarshak2k26@gmail.com">cng.margdarshak2k26@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/cng_margdarshak" target="_blank" rel="noopener">Instagram: @cng_margdarshak</a></li>
+        <li><a href="https://akshay392001.github.io/cng-margdarshak-privacy-policy/" target="_blank" rel="noopener" data-i18n="priv">Privacy policy</a></li>
+      </ul>
+      <p>© 2026 CNG Margdarshak. <span data-i18n="rights">All rights reserved.</span></p>
     </div>
   </footer>
 
-  <!-- STICKY MOBILE DOWNLOAD BAR -->
-  <div class="mobile-sticky-bar">
-    <div class="mobile-sticky-inner">
-      <a href="https://play.google.com/store/apps/details?id=com.cngtracker&pcampaignid=web_share" target="_blank" rel="noopener" class="sticky-btn sticky-android">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.33.19.7.24 1.06.15l12.18-7.03-2.59-2.6-10.65 9.48zM.5 1.4C.19 1.73 0 2.22 0 2.84v18.32c0 .62.19 1.11.51 1.44l.08.07 10.26-10.26v-.24L.58 1.33.5 1.4zM19.87 10.06l-2.91-1.68-2.89 2.89 2.9 2.89 2.91-1.68c.83-.48.83-1.96-.01-2.42zM4.24.09L16.42 7.1l-2.59 2.59L3.18.2C3.52.11 3.9.16 4.24.09z"/></svg>
-        Google Play
-      </a>
-      <a href="https://apps.apple.com/in/app/cng-%E0%A4%AE-%E0%A4%B0-%E0%A4%97%E0%A4%A6%E0%A4%B0-%E0%A4%B6%E0%A4%95/id6818232421" target="_blank" rel="noopener" class="sticky-btn sticky-ios">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
-      </a>
-    </div>
-  </div>
-
-  <script>
-    // ── Scroll Progress Bar ──────────────────────────────────
-    const progressBar = document.getElementById('scrollProgress');
-    window.addEventListener('scroll', () => {
-      const scrolled = window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      progressBar.style.width = (scrolled / maxScroll * 100) + '%';
-    }, { passive: true });
-
-    // ── Navbar scroll shadow ─────────────────────────────────
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 30);
-    }, { passive: true });
-
-    // ── Smooth scroll ────────────────────────────────────────
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        const href = a.getAttribute('href');
-        if (href === '#') return;
-        e.preventDefault();
-        const el = document.querySelector(href);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-
-    // ── Scroll-in animation ──────────────────────────────────
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.feature-card, .step, .coverage-card, .cta-card, .testimonial-card, .problem-inner, .fade-up').forEach(el => {
-      if (!el.classList.contains('fade-up')) el.classList.add('fade-up');
-      observer.observe(el);
-    });
-
-    // ── Animated number counter ──────────────────────────────
-    function animateCounter(el) {
-      const target = parseInt(el.dataset.count);
-      const suffix = el.dataset.suffix || '';
-      if (!target) return;
-      const duration = 1800;
-      const start = performance.now();
-      const update = (now) => {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const current = Math.round(eased * target);
-        if (target >= 1000) {
-          el.textContent = current.toLocaleString('en-IN') + suffix;
-        } else {
-          el.textContent = current + suffix;
-        }
-        if (progress < 1) requestAnimationFrame(update);
-      };
-      requestAnimationFrame(update);
-    }
-
-    const counterObserver = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          animateCounter(e.target);
-          counterObserver.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.5 });
-
-    document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
-
-    // ── Smart Download Button (device detection) ─────────────
-    const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.cngtracker&pcampaignid=web_share';
-    const APP_STORE  = 'https://apps.apple.com/in/app/cng-%E0%A4%AE-%E0%A4%B0-%E0%A4%97%E0%A4%A6%E0%A4%B0-%E0%A4%B6%E0%A4%95/id6818232421';
-
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-    const storeUrl = isIOS ? APP_STORE : PLAY_STORE;
-
-    // Nav button
-    const navBtn = document.getElementById('nav-download-btn');
-    if (navBtn) navBtn.href = storeUrl;
-  </script>
+  <!-- Phones only: appears after the hero buttons scroll away -->
+  <div class="stick" id="stick"><a class="btn btn-blue js-store" href="#download" data-i18n="getfree">Get the free app</a></div>
 </body>
 </html>
